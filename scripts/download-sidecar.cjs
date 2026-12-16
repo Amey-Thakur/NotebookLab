@@ -140,10 +140,22 @@ try {
   const extractDir = path.join(binDir, "llama-extract");
 
   if (process.platform === "win32") {
-    execSync(
-      `powershell -Command "Expand-Archive -Force -Path '${tmpZip}' -DestinationPath '${extractDir}'"`,
-      { stdio: "inherit" }
+    /* Windows ships bsdtar at System32\\tar.exe, and it reads zip archives.
+       Two things make the obvious spellings fail. Expand-Archive goes through
+       a PowerShell module that now calls a three-argument ExtractToDirectory
+       overload the runner's .NET no longer provides, which broke every
+       Windows release build; and a bare `tar` resolves to Git's GNU tar,
+       which is first on PATH and cannot read zip at all. Naming bsdtar by
+       its full path avoids both. CI never runs this script, so neither
+       failure showed up there. */
+    const bsdtar = path.join(
+      process.env.SystemRoot || "C:\\Windows",
+      "System32",
+      "tar.exe",
     );
+    fs.rmSync(extractDir, { recursive: true, force: true });
+    fs.mkdirSync(extractDir, { recursive: true });
+    execSync(`"${bsdtar}" -xf "${tmpZip}" -C "${extractDir}"`, { stdio: "inherit" });
   } else {
     execSync(`unzip -o -q "${tmpZip}" -d "${extractDir}"`, { stdio: "inherit" });
   }
