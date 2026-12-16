@@ -1,7 +1,7 @@
 {
   "name": "notebooklab",
   "private": true,
-  "version": "0.8.13",
+  "version": "0.8.14",
   "type": "module",
   "description": "Your thinking partner, on your machine. Offline-first AI knowledge workspace.",
   "license": "MIT",
@@ -41,7 +41,7 @@
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.3",
     "@tauri-apps/cli": "^2.10.1",
-    "@testing-library/jest-dom": "^7.0.0",
+    "@testing-library/jest-dom": "^8.0.0",
     "@types/node": "^26.1.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -50,11 +50,11 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.8.0",
-    "jsdom": "^30.0.1",
+    "jsdom": "^31.3.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.65.0",
     "vite": "^8.0.5",
-    "vitest": "^4.1.4"
+    "vitest": "^5.1.2"
   }
 }

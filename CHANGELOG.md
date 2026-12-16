@@ -4,6 +4,30 @@ All notable changes to NotebookLab will be documented in this file.
 
 ## [Unreleased]
 
+## [0.8.14] - 2026-12-16
+
+### Security
+
+- The zip reader moves from 8.6 to 9.9, closing five advisories against it, one
+  of them critical: a parser disagreement over dual headers that let a crafted
+  archive write files outside the folder being extracted. Word documents are
+  zip archives, so this is the path every .docx import takes.
+- Every npm advisory is closed, including a critical and a high in dompurify,
+  which sanitises what the notes editor renders, and two high in cross-spawn.
+  The minimatch advisories that had to be left open in 0.8.13, because eslint
+  and typescript-eslint were already on their newest release and npm's fix
+  would have downgraded them, have since been resolved upstream.
+- Rust crates were refreshed, which also cleared the glib and cookie advisories.
+
+### Changed
+
+- 166 Rust crates and every npm package that could move within its major moved.
+- The test tooling moves a major: Vitest 5, jsdom 31 and jest-dom 8. All 208
+  tests pass on them.
+- TypeScript stays at 6 for the fourth release running. typescript-eslint
+  8.76.0, the newest there is, still declares support only up to 6.1, so taking
+  7 would mean shipping with no lint coverage.
+
 ## [0.8.13] - 2026-11-04
 
 ### Security
